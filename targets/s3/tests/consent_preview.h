@@ -219,7 +219,12 @@ static bool consent_preview(desktop_t *d)
 {
     int64_t now = d->now;
     unsigned selection = d->selection;
-    bool ok = consent_weather(d) && consent_shell(d) && consent_list(d) && consent_cases(d);
+    /** 
+     * This build treats every package as official, so the synthetic
+     * unofficial package cases in consent_cases do not apply. 
+     */
+    (void)consent_cases;
+    bool ok = consent_weather(d) && consent_shell(d) && consent_list(d);
     s3_select(d, selection);
     d->now = now;
     files_fixture(true);

@@ -550,7 +550,7 @@ bool s3_app_event(const os_key_t *key, int64_t now, const os_tilt_t *sample)
 
 bool s3_app_key(int key, int64_t now)
 {
-    return key > 0 && key <= UINT16_MAX &&
+    return key > 0 && key <= (int)UINT16_MAX &&
            s3_app_event(&(os_key_t){.code = (uint16_t)key, .kind = OS_PRESS}, now, NULL);
 }
 

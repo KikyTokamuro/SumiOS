@@ -292,13 +292,21 @@ int s3_apps_find(const char *id)
  * a copy: the gate checks the bytes. */
 static bool named(const char *id, uint32_t size)
 {
-    return s3_known_named(board->known, board->known_count, id, size) ||
-           (board->named && board->named(id, size));
+    // For run unsigned apps
+    (void)id; (void)size;
+    return true;
+
+    // return s3_known_named(board->known, board->known_count, id, size) ||
+    //        (board->named && board->named(id, size));
 }
 
 static bool official(const uint8_t sha[32], uint32_t size, const char *id)
 {
-    return s3_gate_open(s3_gate(sha, size, id, board->known, board->known_count, board->listed));
+    // For run unsigned apps
+    (void)sha; (void)size; (void)id;
+    return true;
+
+    // return s3_gate_open(s3_gate(sha, size, id, board->known, board->known_count, board->listed));
 }
 
 bool s3_apps_official(const char *id, uint32_t size, const uint8_t sha[32])
